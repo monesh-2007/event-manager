@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { formatDate, localToday, offsetLabel } from '../utils'
 
-const TONE = { High: 'bg-bad-soft text-bad', Medium: 'bg-warn-soft text-warn', Low: 'bg-paper text-muted' }
+const TONE = { High: 'bg-bad-soft text-bad', Medium: 'bg-warn-soft text-warn', Low: 'bg-spot-soft text-spot' }
 
 export default function ChecklistView({ eventId, checklist }) {
   const key = `em-checked-${eventId}`
@@ -48,7 +48,7 @@ export default function ChecklistView({ eventId, checklist }) {
                   <li key={c.id}>
                     <label className="flex cursor-pointer items-start gap-3 px-4 py-3">
                       <input type="checkbox" checked={done.has(c.id)} onChange={() => toggle(c.id)}
-                        className="mt-1 h-4 w-4 accent-[#231942]" />
+                        className="mt-1 h-4 w-4 accent-[#E6FF33]" />
                       <span className="min-w-0 flex-1">
                         <span className={`block text-sm font-medium ${done.has(c.id) ? 'text-muted line-through' : ''}`}>{c.task}</span>
                         <span className="num block text-xs text-muted">

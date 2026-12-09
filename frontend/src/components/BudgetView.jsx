@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts'
 import { money } from '../utils'
 
-const COLORS = ['#231942', '#D92B67', '#176F5C', '#C98A00', '#4C6EF5', '#8A5A44', '#2B9FB5', '#7C7F99', '#B02A2A']
+const COLORS = ['#E6FF33', '#38BDF8', '#A855F7', '#FB7185', '#34D399', '#FACC15', '#22D3EE', '#C4B5FD', '#F4F4F6']
 
 export default function BudgetView({ result, budget, currency }) {
   const groups = useMemo(() => {
@@ -27,7 +27,7 @@ export default function BudgetView({ result, budget, currency }) {
         </div>
         <div className="h-2 overflow-hidden rounded-full bg-paper" role="img"
           aria-label={`${used.toFixed(0)} percent of the budget allocated`}>
-          <div className="h-full rounded-full bg-ink" style={{ width: `${used}%` }} />
+          <div className="h-full rounded-full bg-spot transition-[width] duration-500" style={{ width: `${used}%` }} />
         </div>
         <p className="num mt-2 text-xs text-muted">
           {money(result.budget_remaining, currency)} unallocated · {money(result.cost_per_guest, currency)} per guest

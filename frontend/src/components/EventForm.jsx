@@ -91,7 +91,7 @@ export default function EventForm({ onSubmit, busy, error }) {
       )}
 
       <button type="submit" disabled={busy}
-        className="flex w-full items-center justify-center gap-2 rounded-md bg-ink px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-ink/90 disabled:cursor-not-allowed disabled:opacity-60">
+        className="flex w-full items-center justify-center gap-2 rounded-xl bg-spot px-4 py-2.5 text-sm font-bold text-[#09090B] shadow-[0_0_18px_rgba(230,255,51,0.12)] transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-60">
         {busy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Sparkles className="h-4 w-4" aria-hidden />}
         {busy ? 'Planning…' : 'Plan this event'}
       </button>

@@ -11,7 +11,7 @@ export default function RecentEvents({ events, activeId, onSelect }) {
         {events.map((e) => (
           <li key={e.id}>
             <button onClick={() => onSelect(e.id)} aria-current={e.id === activeId}
-              className={`flex w-full items-center gap-3 rounded-md px-2 py-2 text-left text-sm transition hover:bg-paper ${e.id === activeId ? 'bg-paper' : ''}`}>
+              className={`flex w-full items-center gap-3 rounded-xl px-2 py-2 text-left text-sm transition hover:bg-[#1C1C22] ${e.id === activeId ? 'bg-spot-soft text-ink' : ''}`}>
               <span className={`h-2 w-2 shrink-0 rounded-full ${DOT[e.status] || 'bg-muted'}`} title={e.status} />
               <span className="min-w-0 flex-1">
                 <span className="block truncate font-medium">{e.event_type}</span>

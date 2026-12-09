@@ -20,7 +20,7 @@ export default function PipelineTrace({ trace, maxRevisions = 2, compact = false
         const revision = s.agent !== 'mastermind' && s.agent !== 'system' && s.iteration > 0
         return (
           <li key={s.id} className="relative flex gap-3">
-            <span className="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line bg-white">
+            <span className={`relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 bg-[#1C1C22] ${s.status === 'running' ? 'agent-pulse' : ''}`}>
               <Icon className="h-4 w-4" aria-hidden />
             </span>
             <div className="min-w-0 flex-1 pt-1">

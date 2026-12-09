@@ -22,7 +22,7 @@ export default function ResultView({ event }) {
 
   return (
     <div className="space-y-4">
-      <header className="panel flex flex-wrap items-center gap-x-6 gap-y-2 p-4">
+      <header className="panel card-enter flex flex-wrap items-center gap-x-6 gap-y-2 p-4">
         <div className="min-w-0 flex-1">
           <h2 className="truncate text-xl font-bold">{event.event_type}</h2>
           <p className="num text-sm text-muted">
@@ -48,13 +48,13 @@ export default function ResultView({ event }) {
       <div role="tablist" aria-label="Plan sections" className="flex gap-1 border-b border-line">
         {TABS.map(([id, label]) => (
           <button key={id} role="tab" aria-selected={tab === id} onClick={() => setTab(id)}
-            className={`-mb-px border-b-2 px-4 py-2 text-sm font-medium transition ${tab === id ? 'border-spot text-ink' : 'border-transparent text-muted hover:text-ink'}`}>
+            className={`-mb-px border-b-2 px-4 py-2 text-sm font-medium transition ${tab === id ? 'border-spot bg-spot-soft text-spot' : 'border-transparent text-muted hover:text-ink'}`}>
             {label}
           </button>
         ))}
       </div>
 
-      <div role="tabpanel">
+      <div role="tabpanel" className="card-enter">
         {tab === 'schedule' && <ScheduleView schedule={result.schedule} />}
         {tab === 'budget' && <BudgetView result={result} budget={event.budget} currency={event.currency} />}
         {tab === 'checklist' && <ChecklistView eventId={event.id} checklist={result.checklist} />}

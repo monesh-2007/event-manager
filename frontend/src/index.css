@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -9,11 +11,28 @@
 }
 
 @layer components {
-  .field { @apply w-full rounded-md border border-line bg-white px-3 py-2 text-sm text-ink placeholder:text-muted/70 focus:border-ink; }
-  .panel { @apply rounded-xl border border-line bg-white; }
+  .field { @apply w-full rounded-xl border border-white/10 bg-[#1C1C22] px-3 py-2 text-sm text-ink placeholder:text-muted/70 transition duration-200 focus:border-spot/60 focus:bg-[#202027]; }
+  .panel { @apply rounded-3xl border border-white/10 bg-[#131317]; }
   .num { font-variant-numeric: tabular-nums; }
 }
 
+@keyframes softPulse {
+  0%, 100% { box-shadow: 0 0 0 rgba(230, 255, 51, 0); }
+  50% { box-shadow: 0 0 18px rgba(230, 255, 51, 0.32); }
+}
+
+.agent-pulse { animation: softPulse 2.4s ease-in-out infinite; }
+.card-enter { animation: cardEnter 240ms ease-out both; }
+
+@keyframes cardEnter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+button, summary, label { transition-property: color, background-color, border-color, opacity, transform, box-shadow; transition-duration: 180ms; }
+button:not(:disabled):active { transform: scale(0.98); }
+button:not(:disabled):hover, summary:hover { border-radius: 0.75rem; }
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-spin { animation-duration: 3s; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
 }
